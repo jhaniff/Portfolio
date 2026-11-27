@@ -12,6 +12,7 @@ import {
   HeroTitle,
   MetricCard,
   MetricGrid,
+  MoreCaseStudies,
   SectionBody,
   SectionHeading,
   SectionSubheading,
@@ -20,7 +21,7 @@ import {
 const YuMeetCaseStudy = () => {
   return (
     <CaseStudyShell>
-      <BackLink to={{ pathname: "/", hash: "#projects" }}>← Back to projects</BackLink>
+      <BackLink to={{ pathname: "/", hash: "#projects" }}>← cd ../projects</BackLink>
 
       <CaseHero
         initial={{ opacity: 0, y: 24 }}
@@ -131,6 +132,7 @@ const YuMeetCaseStudy = () => {
         </SectionBody>
       </CaseSection>
 
+      <MoreCaseStudies currentId="yumeet" />
     </CaseStudyShell>
   );
 };

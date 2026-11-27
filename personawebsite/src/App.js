@@ -1,73 +1,59 @@
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import styled, { createGlobalStyle } from "styled-components";
+import styled from "styled-components";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Background from "./components/Background";
+import { SiteProvider } from "./components/SiteContext";
 import Home from "./pages/Home";
 import Resume from "./pages/Resume";
+import NotFound from "./pages/NotFound";
 import YuMeetCaseStudy from "./pages/caseStudies/YuMeetCaseStudy";
 import SalonAICaseStudy from "./pages/caseStudies/SalonAICaseStudy";
 import AutomationCaseStudy from "./pages/caseStudies/AutomationCaseStudy";
 
-const GlobalStyles = createGlobalStyle`
-  body {
-    background: radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), transparent 45%),
-      radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.12), transparent 55%),
-      var(--color-background);
-    color: var(--color-text);
-  }
-
-  #root {
-    isolation: isolate;
-  }
-`;
-
-const AppShell = styled.div`
-  position: relative;
-  min-height: 100vh;
-`;
-
 const ShellColumn = styled.div`
   position: relative;
-  z-index: 2;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  padding: var(--space-4) clamp(1.25rem, 3vw, 3rem) var(--space-6);
+  min-height: 100vh;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
 `;
 
 const Content = styled.main`
+  flex: 1;
   outline: none;
 `;
 
-const BackgroundGlow = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(50% 50% at 20% 10%, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0) 100%),
-    radial-gradient(60% 60% at 80% 90%, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 100%),
-    radial-gradient(45% 45% at 50% 40%, rgba(20, 184, 166, 0.08) 0%, rgba(20, 184, 166, 0) 100%);
-`;
+const TITLES = {
+  "/resume": "Resume | Joshua Hanif",
+  "/portfolio/yumeet": "yuMeet case study | Joshua Hanif",
+  "/portfolio/salonai": "SalonAI case study | Joshua Hanif",
+  "/portfolio/automation": "Enterprise QA Automation case study | Joshua Hanif",
+};
 
 const ScrollManager = () => {
-  const { pathname, hash } = useLocation();
+  // Keyed on location.key so clicking the same #hash twice still scrolls.
+  const { pathname, hash, key } = useLocation();
+
+  useEffect(() => {
+    document.title = TITLES[pathname] || "Joshua Hanif | Software Engineer";
+  }, [pathname]);
 
   useEffect(() => {
     if (hash) {
-      const id = hash.replace("#", "");
+      const id = decodeURIComponent(hash.replace("#", ""));
       const timer = window.setTimeout(() => {
         const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 50);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
       return () => window.clearTimeout(timer);
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
     return undefined;
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 };
@@ -79,9 +65,8 @@ const routerBasename = process.env.PUBLIC_URL
 function App() {
   return (
     <Router basename={routerBasename}>
-      <GlobalStyles />
-      <AppShell>
-        <BackgroundGlow />
+      <SiteProvider>
+        <Background />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
@@ -98,11 +83,12 @@ function App() {
               <Route path="/about" element={<Navigate to="/#about" replace />} />
               <Route path="/contact" element={<Navigate to="/#contact" replace />} />
               <Route path="/resume" element={<Resume />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Content>
           <Footer />
         </ShellColumn>
-      </AppShell>
+      </SiteProvider>
     </Router>
   );
 }

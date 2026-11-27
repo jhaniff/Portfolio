@@ -12,6 +12,7 @@ import {
   HeroTitle,
   MetricCard,
   MetricGrid,
+  MoreCaseStudies,
   SectionBody,
   SectionHeading,
   SectionSubheading,
@@ -20,7 +21,7 @@ import {
 const AutomationCaseStudy = () => {
   return (
     <CaseStudyShell>
-      <BackLink to={{ pathname: "/", hash: "#projects" }}>← Back to projects</BackLink>
+      <BackLink to={{ pathname: "/", hash: "#projects" }}>← cd ../projects</BackLink>
 
       <CaseHero
         initial={{ opacity: 0, y: 24 }}
@@ -42,7 +43,7 @@ const AutomationCaseStudy = () => {
           </HeroMetaCard>
           <HeroMetaCard>
             <span>Timeline</span>
-            <strong>Sept 2022 – Apr 2023</strong>
+            <strong>Jun 2022 – Sep 2023</strong>
           </HeroMetaCard>
           <HeroMetaCard>
             <span>Tooling</span>
@@ -128,6 +129,7 @@ const AutomationCaseStudy = () => {
           The automation playbooks remain active references for new QA hires joining the program.
         </SectionBody>
       </CaseSection>
+      <MoreCaseStudies currentId="automation" />
     </CaseStudyShell>
   );
 };

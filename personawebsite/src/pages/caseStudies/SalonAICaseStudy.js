@@ -12,6 +12,7 @@ import {
   HeroTitle,
   MetricCard,
   MetricGrid,
+  MoreCaseStudies,
   SectionBody,
   SectionHeading,
   SectionSubheading,
@@ -20,7 +21,7 @@ import {
 const SalonAICaseStudy = () => {
   return (
     <CaseStudyShell>
-      <BackLink to={{ pathname: "/", hash: "#projects" }}>← Back to projects</BackLink>
+      <BackLink to={{ pathname: "/", hash: "#projects" }}>← cd ../projects</BackLink>
 
       <CaseHero
         initial={{ opacity: 0, y: 24 }}
@@ -128,6 +129,7 @@ const SalonAICaseStudy = () => {
           measuring stylist satisfaction and exploring multi-salon tenancy.
         </SectionBody>
       </CaseSection>
+      <MoreCaseStudies currentId="salonai" />
     </CaseStudyShell>
   );
 };

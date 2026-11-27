@@ -1,41 +1,51 @@
 import styled from "styled-components";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import { PROFILE, resumeLinkProps } from "../data";
-
-const socialLinks = [
-  { icon: <FaGithub />, label: "GitHub", href: PROFILE.github },
-  { icon: <FaLinkedin />, label: "LinkedIn", href: PROFILE.linkedin },
-  { icon: <FaEnvelope />, label: "Email", href: `mailto:${PROFILE.email}` },
-];
+import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { PROFILE } from "../data";
+import { useSite } from "./SiteContext";
+import { Kbd } from "./ui";
 
 const Footer = () => {
+  const { openPalette } = useSite();
+  const year = new Date().getFullYear();
+
   return (
-    <FooterShell>
-      <Glow />
-      <FooterContent>
-        <Brand>Joshua Hanif</Brand>
-        <Subheading>Software Engineer · {PROFILE.location}</Subheading>
-        <Callout>
-          Open to software engineering roles that combine product delivery with serious quality and automation.
-        </Callout>
+    <FooterShell className="site-footer">
+      <Status>
+        <span className="dot" aria-hidden="true" />
+        <span>
+          build <strong>passing</strong>
+        </span>
+        <span className="sep" aria-hidden="true">·</span>
+        <span>
+          {PROFILE.location}
+        </span>
+      </Status>
 
-        <SocialRow>
-          {socialLinks.map(({ icon, label, href }) => (
-            <SocialButton
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              {icon}
-              <span>{label}</span>
-            </SocialButton>
-          ))}
-          <SocialButton {...resumeLinkProps}>Resume</SocialButton>
-        </SocialRow>
+      <Middle>
+        <span>
+          Press{" "}
+          <PaletteHint type="button" onClick={openPalette}>
+            <Kbd>/</Kbd>
+          </PaletteHint>{" "}
+          anywhere to jump around.
+        </span>
+      </Middle>
 
-        <Legal>© {new Date().getFullYear()} Joshua Hanif</Legal>
-      </FooterContent>
+      <Social>
+        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <FiGithub />
+        </a>
+        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <FiLinkedin />
+        </a>
+        <a href={`mailto:${PROFILE.email}`} aria-label="Email">
+          <FiMail />
+        </a>
+      </Social>
+
+      <Legal>
+        © {year} Joshua Hanif. Designed and built with React, styled-components, and Framer Motion.
+      </Legal>
     </FooterShell>
   );
 };
@@ -44,83 +54,91 @@ export default Footer;
 
 const FooterShell = styled.footer`
   position: relative;
-  margin: var(--space-7) auto var(--space-6);
+  margin: var(--space-8) auto var(--space-5);
   width: min(var(--content-width), 100%);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: var(--hero-gradient);
-`;
-
-const Glow = styled.div`
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.18), transparent 55%);
-  pointer-events: none;
-`;
-
-const FooterContent = styled.div`
-  position: relative;
-  z-index: 1;
-  padding: var(--space-7) var(--space-6);
-  display: flex;
-  flex-direction: column;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--space-4);
-  text-align: center;
-`;
-
-const Brand = styled.p`
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-`;
-
-const Subheading = styled.p`
+  font-size: var(--text-sm);
   color: var(--color-muted);
-  font-size: var(--text-md);
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
 `;
 
-const Callout = styled.p`
-  font-size: var(--text-lg);
-  max-width: 34rem;
-  color: var(--color-text);
-`;
-
-const SocialRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-`;
-
-const SocialButton = styled.a`
+const Status = styled.div`
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
-  border-radius: 999px;
-  background: rgba(45, 212, 191, 0.1);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-weight: 500;
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
 
-  svg {
-    width: 18px;
-    height: 18px;
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: pulse-ring 2s ease-out infinite;
   }
 
-  &:hover {
-    transform: translateY(-2px);
+  strong {
+    color: var(--color-accent-text);
+    font-weight: 500;
+  }
+
+  .sep {
+    color: var(--color-faint);
+  }
+`;
+
+const Middle = styled.div`
+  font-size: var(--text-xs);
+  color: var(--color-faint);
+`;
+
+const PaletteHint = styled.button`
+  background: none;
+  border: none;
+  cursor: pointer;
+  vertical-align: middle;
+`;
+
+const Social = styled.div`
+  justify-self: end;
+  display: flex;
+  gap: var(--space-2);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  }
+
+  a:hover {
     color: var(--color-text);
-    background: rgba(45, 212, 191, 0.2);
-    border-color: var(--color-accent);
+    border-color: var(--color-border-strong);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 760px) {
+    justify-self: center;
   }
 `;
 
 const Legal = styled.small`
-  font-size: var(--text-sm);
-  color: var(--color-muted);
+  grid-column: 1 / -1;
+  font-size: var(--text-xs);
+  color: var(--color-faint);
 `;
